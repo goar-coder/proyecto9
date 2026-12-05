@@ -1,0 +1,17 @@
+[project]
+name = "proyecto9-rag-multitenant"
+version = "0.1.0"
+description = "Asistente RAG multitenant con PostgreSQL + pgvector y aislamiento por empresa"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "openai>=1.40",
+    "pgvector>=0.3",
+    "psycopg[binary]>=3.2",
+    "pytest>=8.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

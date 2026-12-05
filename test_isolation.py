@@ -10,6 +10,7 @@ aleatorios); las de respuesta del LLM sí, y se omiten si falta OPENAI_API_KEY.
 """
 
 import os
+import re
 import sys
 import unicodedata
 from datetime import datetime
@@ -203,7 +204,9 @@ def prueba_rendimiento(conn, log=print, consultas_por_empresa: int = 30) -> None
             "ORDER BY embedding <=> %s LIMIT 3",
             ("clinica_sonrisa", vector_aleatorio(rng)),
         )
-        plan = [fila[0] for fila in cur.fetchall()]
+        # El plan incluye el vector de 1536 valores: se abrevia para que se lea.
+        plan = [re.sub(r"'\[[^\]]*\]'::vector", "'[...1536 valores...]'::vector", fila[0])
+                for fila in cur.fetchall()]
     log("  Plan de ejecución (EXPLAIN ANALYZE):")
     for linea in plan:
         log("    " + linea)
