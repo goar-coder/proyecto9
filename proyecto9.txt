@@ -1,0 +1,31 @@
+Contexto: trabajas en una empresa que ofrece un asistente de IA a otras empresas. Cada cliente sube sus documentos internos y el asistente responde con ellos. Si el asistente de una empresa usa información de otra, es una fuga de datos.
+
+
+Objetivo: guardar en PostgreSQL con pgvector los documentos de varias empresas, de forma que cada una solo pueda consultar los suyos.
+
+
+Herramientas: PostgreSQL con la extensión pgvector, un modelo de embeddings y un LLM.
+
+
+Qué tienes que hacer:
+
+1. Crea una base de datos PostgreSQL y activa la extensión pgvector.
+
+2. Crea una tabla de fragmentos en la que cada fila tenga el texto, su embedding y el id de la empresa a la que pertenece.
+
+3. Inventa 3 empresas, cada una con su propia política de vacaciones y otros 2 documentos. Trocea los documentos, genera los embeddings y guárdalos.
+
+4. Crea una búsqueda que reciba una empresa y una pregunta, recupere solo los fragmentos de esa empresa y se los pase a un LLM para que responda.
+
+5. Comprueba el aislamiento: pregunta como la empresa A por algo que solo está en los documentos de la empresa B. La respuesta no puede usar nada de B.
+
+
+
+Entrega: el código, el SQL de la tabla y una captura de la prueba del paso 5.
+
+requisitos
+Aislamiento real de datos entre tenants: un tenant no puede acceder a datos de otro.
+
+Todas las consultas de recuperación quedan correctamente filtradas por tenant.
+
+Rendimiento razonable de las consultas.
